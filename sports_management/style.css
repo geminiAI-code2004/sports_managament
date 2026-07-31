@@ -1,0 +1,284 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,800&display=swap');
+
+:root {
+    /* Dynamic Sports Palette */
+    --sports-orange: #ff5722;
+    --sports-orange-glow: rgba(255, 87, 34, 0.45);
+    
+    --sports-gold: #eab308;
+    --sports-gold-glow: rgba(234, 179, 8, 0.35);
+
+    --primary-blue: #0284c7;
+    --primary-blue-glow: rgba(2, 132, 199, 0.35);
+    
+    --accent-emerald: #10b981;
+    --accent-emerald-glow: rgba(16, 185, 129, 0.35);
+
+    /* Glassmorphism Surface Colors */
+    --card-surface: rgba(10, 14, 23, 0.88); 
+    --card-border: rgba(255, 255, 255, 0.12);
+    --header-surface: rgba(6, 9, 15, 0.94);
+
+    /* Typography */
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+
+    /* Radii & Transitions */
+    --radius-xl: 18px;
+    --radius-lg: 12px;
+    --radius-md: 8px;
+    --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Basketball Court Background Styling */
+body {
+    background: linear-gradient(rgba(6, 9, 15, 0.85), rgba(6, 9, 15, 0.88)), 
+                url('https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=2000&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    color: var(--text-primary);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* App Navigation Header */
+.app-header {
+    background: var(--header-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 2px solid var(--sports-orange);
+}
+
+/* Trophy / Brand Icon */
+.brand-icon {
+    width: 46px;
+    height: 46px;
+    background: linear-gradient(135deg, var(--sports-orange), var(--sports-gold));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    box-shadow: 0 4px 20px var(--sports-orange-glow);
+    font-size: 1.25rem;
+}
+
+/* Sports Arena Glass Card */
+.card-app {
+    background: var(--card-surface);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.85);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.card-app:hover {
+    border-color: rgba(255, 87, 34, 0.4);
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.95), 0 0 20px rgba(255, 87, 34, 0.18);
+}
+
+/* Hero Banner Card */
+.hero-card {
+    background: linear-gradient(135deg, rgba(255, 87, 34, 0.3) 0%, rgba(2, 132, 199, 0.25) 100%);
+    border: 1px solid rgba(255, 87, 34, 0.45);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px var(--sports-orange-glow);
+}
+
+/* Metric Dashboard Cards */
+.stat-widget {
+    position: relative;
+    border-left: 4px solid transparent;
+}
+
+.stat-widget.total { border-left-color: var(--primary-blue); }
+.stat-widget.total .icon-box { background: rgba(2, 132, 199, 0.2); color: #38bdf8; }
+
+.stat-widget.active { border-left-color: var(--accent-emerald); }
+.stat-widget.active .icon-box { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+
+.stat-widget.injured { border-left-color: #ef4444; }
+.stat-widget.injured .icon-box { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+.stat-widget.leave { border-left-color: var(--sports-gold); }
+.stat-widget.leave .icon-box { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+}
+
+/* Athlete Status Pills */
+.pill-badge {
+    padding: 6px 14px;
+    border-radius: 50rem;
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pill-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.pill-success {
+    background: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
+}
+.pill-success::before {
+    background-color: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+
+.pill-danger {
+    background: rgba(239, 68, 68, 0.18);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+}
+.pill-danger::before {
+    background-color: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+}
+
+.pill-warning {
+    background: rgba(234, 179, 8, 0.18);
+    color: #facc15;
+    border: 1px solid rgba(234, 179, 8, 0.35);
+}
+.pill-warning::before {
+    background-color: #eab308;
+    box-shadow: 0 0 8px #eab308;
+}
+
+.pill-sport {
+    background: rgba(255, 87, 34, 0.18);
+    color: #ff7a52;
+    border: 1px solid rgba(255, 87, 34, 0.35);
+}
+
+/* Custom Sports Table Styling */
+.table-app {
+    margin-bottom: 0;
+    color: var(--text-primary);
+}
+
+.table-app thead th {
+    background-color: rgba(255, 255, 255, 0.04);
+    color: var(--sports-orange);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    padding: 16px 20px;
+    border-bottom: 2px solid rgba(255, 87, 34, 0.25);
+}
+
+.table-app tbody td {
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: middle;
+}
+
+.table-app tbody tr {
+    transition: var(--transition);
+}
+
+.table-app tbody tr:hover {
+    background-color: rgba(255, 87, 34, 0.08);
+}
+
+/* Inputs & Form Controls */
+.form-control-app, .form-select-app {
+    background-color: rgba(10, 14, 23, 0.9) !important;
+    border-radius: var(--radius-md) !important;
+    border: 1px solid var(--card-border) !important;
+    padding: 11px 16px !important;
+    font-size: 0.925rem !important;
+    color: var(--text-primary) !important;
+    transition: var(--transition) !important;
+}
+
+.form-control-app::placeholder {
+    color: var(--text-muted) !important;
+}
+
+.form-control-app:focus, .form-select-app:focus {
+    border-color: var(--sports-orange) !important;
+    box-shadow: 0 0 0 4px var(--sports-orange-glow) !important;
+    outline: none;
+}
+
+/* Action Buttons */
+.btn-app-primary {
+    background: linear-gradient(135deg, var(--sports-orange) 0%, #d84315 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 12px 22px;
+    box-shadow: 0 4px 16px var(--sports-orange-glow);
+    transition: var(--transition);
+}
+
+.btn-app-primary:hover {
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(255, 87, 34, 0.6);
+    transform: translateY(-2px);
+}
+
+.btn-app-green {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 10px 20px;
+    box-shadow: 0 4px 16px var(--accent-emerald-glow);
+    transition: var(--transition);
+}
+
+.btn-app-green:hover {
+    color: #ffffff;
+    box-shadow: 0 8px 24px rgba(16, 185, 129, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Jersey Number / Player Initials Avatar */
+.avatar-circle {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255, 87, 34, 0.25) 0%, rgba(234, 179, 8, 0.25) 100%);
+    color: var(--sports-orange);
+    font-weight: 800;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 87, 34, 0.35);
+}
