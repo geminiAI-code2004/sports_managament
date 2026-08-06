@@ -1,0 +1,6 @@
+# PHP / web project
+/vendor/
+*.log
+.DS_Store
+Thumbs.db
+uploads/
